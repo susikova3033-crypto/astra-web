@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Astra">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Astra</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>Astra</span></div>
+      <button class="icon-button" id="settingsButton" aria-label="Открыть настройки">⚙</button>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">AI COMMAND CENTER</p>
+      <h1>Что сделать?</h1>
+      <p class="subtitle">Отправляй команды Astra и получай ответ здесь.</p>
+    </section>
+
+    <section class="command-card">
+      <textarea id="commandInput" rows="3" placeholder="Например: найди на YouTube музыку для работы" aria-label="Команда"></textarea>
+      <div class="composer-footer">
+        <span class="hint">Enter — новая строка</span>
+        <button class="send-button" id="sendButton"><span id="sendLabel">Отправить</span><span aria-hidden="true">↑</span></button>
+      </div>
+    </section>
+
+    <section class="quick-actions" aria-label="Быстрые команды">
+      <button data-command="Открой YouTube и найди спокойную музыку для работы">YouTube</button>
+      <button data-command="Какая погода сегодня?">Погода</button>
+      <button data-command="Помоги составить план на день">План на день</button>
+    </section>
+
+    <section class="log-section">
+      <div class="section-heading"><h2>История</h2><button id="clearButton" class="text-button">Очистить</button></div>
+      <div id="log" class="log" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state"><span>◌</span><p>Здесь появятся твои команды и ответы Astra.</p></div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings-card" id="settingsForm">
+      <div class="dialog-heading"><h2>Настройки</h2><button value="cancel" class="close-button" aria-label="Закрыть">×</button></div>
+      <label>URL backend
+        <input id="backendUrl" type="url" placeholder="https://example.com/api/command" autocomplete="url">
+      </label>
+      <label>Токен <span class="optional">необязательно</span>
+        <input id="backendToken" type="password" placeholder="Bearer token" autocomplete="off">
+      </label>
+      <p class="settings-note">Команды отправляются POST-запросом в JSON. Без URL приложение работает в демонстрационном режиме.</p>
+      <button class="primary-button" value="save">Сохранить</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
